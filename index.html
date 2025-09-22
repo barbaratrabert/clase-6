@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chart.js</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <canvas id="aqui"></canvas>
+  <canvas id="alla"></canvas>
+
+  <p>Más información en 
+    <a href="https://www.chartjs.org/docs/latest/getting-started/" target="_blank">Chart.js</a>, 
+    y otro gráfico <a href="page.html">por acá</a>.</p>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  // gráfico de barras //
+  <script>
+    new Chart("aqui", {
+      type: "bar",
+      data: {
+        labels: ['Nueva York', 'Ciudad de México', 'Buenos Aires', 'París', 'Tokio', 'Santiago de Chile'],
+        datasets: [{
+          label: "Cantidad de Ratones Aproximados en esta Ciudad",
+          data: [2000000, 3500000, 1200000, 900000, 2800000, 750000],
+          backgroundColor: [
+      'rgba(255, 99, 132, 0.2)',
+      'rgba(255, 159, 64, 0.2)',
+      'rgba(255, 205, 86, 0.2)',
+      'rgba(75, 192, 192, 0.2)',
+      'rgba(54, 162, 235, 0.2)',
+      'rgba(153, 102, 255, 0.2)',
+    ],
+    borderColor: [
+      'rgb(255, 99, 132)',
+      'rgb(255, 159, 64)',
+      'rgb(255, 205, 86)',
+      'rgb(75, 192, 192)',
+      'rgb(54, 162, 235)',
+      'rgb(153, 102, 255)',
+    ],
+          borderWidth: 1
+        }]
+      },
+      options: {
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: {beginAtZero: true }
+        }
+      }
+    });
+
+
+  </script>
+
+   <script>
+    new Chart("alla", {
+      type: "line",
+      data: {
+      labels: ['Nueva York', 'Ciudad de México', 'Buenos Aires', 'París', 'Tokio', 'Santiago de Chile'],
+      datasets: [{
+       label: "Ratones en las Ciudades",
+          data: [2000000, 3500000, 1200000, 900000, 2800000, 750000],
+          borderWidth: 2,
+          borderColor:"pink",
+        },
+        {
+          label: "Pájaros en las Ciudades",
+          data: [500000, 1200000, 400000, 300000, 900000, 200000], 
+          borderWidth: 2,
+          borderColor: "cyan"
+        }
+      ]
+    },
+    options: {
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      }
+    }
+  });
+</script>
